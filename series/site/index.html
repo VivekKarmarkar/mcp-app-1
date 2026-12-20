@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP Apps: a short series</title>
+<meta name="claude:search" content="A one-page website for a short video series on building MCP apps, apps that open inside an AI chat. It has a short first-person write-up and two embedded videos: an animated intro with a cartoon narrator, followed by a demo of a hello-world app where tapping a shape changes it, and the demo on its own. Warm paper background, ink text, teal and orange accents.">
+<meta name="description" content="A short series on building an MCP app: a surface that springs out of a chat with an AI agent and renders the artifact you want. Video 1: Hello World.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#f3ede2,#191c26);--card:light-dark(#fbf8f2,#222634);--ink:light-dark(#232634,#efe9dd);
+  --soft:light-dark(#4b4f5e,#c4beb2);--line:light-dark(#ddd3c2,#353a4b);
+  --teal:light-dark(#157f89,#3bb8c3);--orange:light-dark(#c95b28,#f08a55);--purple:light-dark(#6a4c9c,#a68bd6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Fira Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--teal);text-underline-offset:3px}
+a:focus-visible,video:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+main{width:min(1120px,100% - 32px);margin:0 auto}
+header{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,64px);align-items:center;padding:clamp(40px,8vw,96px) 0 clamp(32px,5vw,56px)}
+h1{margin:0;font-size:clamp(44px,8vw,84px);font-weight:800;line-height:1.02;letter-spacing:-.02em}
+header p{margin:18px 0 0;max-width:34ch;font-size:clamp(18px,2vw,21px);color:var(--soft)}
+header img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--line);box-shadow:0 22px 60px rgb(35 38 52 / .18)}
+article{max-width:68ch;margin:0 auto;padding:clamp(28px,5vw,48px) 0;border-top:1px solid var(--line)}
+article p{margin:0 0 1.1em;font-size:clamp(17px,1.6vw,19px)}
+article p:last-child{margin-bottom:0}
+h2{margin:0 0 6px;font-size:clamp(26px,3.4vw,36px);line-height:1.1;font-weight:800}
+.videos{display:grid;gap:clamp(36px,6vw,64px);padding:clamp(28px,5vw,48px) 0 clamp(40px,7vw,80px);border-top:1px solid var(--line)}
+figure{margin:0}
+video{display:block;width:100%;height:auto;border-radius:14px;background:#111;border:1px solid var(--line)}
+figcaption{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-top:12px;color:var(--soft)}
+figcaption b{color:var(--ink);font-size:19px}
+figcaption span{color:var(--orange);font-weight:600}
+footer{padding:28px 0 56px;border-top:1px solid var(--line);color:var(--soft);font-size:16px}
+@media(max-width:760px){header{grid-template-columns:1fr}header p{max-width:none}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>MCP Apps</h1>
+      <p>A short series on building an MCP app: a surface that springs out of a chat with an AI agent and renders the thing you made.</p>
+    </div>
+    <img src="media/hero.jpg" width="1920" height="1080" alt="Still from the animated intro: a cartoon of Vivek in a small circle at the corner of a chat window, while a surface that has sprung out of the chat renders a document">
+  </header>
+
+  <article>
+    <p>Hi, I'm Vivek, and this is a short series on MCP apps.</p>
+    <p>I'm doing this because I keep running into the same problem over and over again. I ship a lot of different artifacts. I might write a research paper (I even wrote a PhD thesis), make a small project and want to make a project website out of it, direct a film and make a video, or make a demo video for my project. In each of those cases, when I build those things with coding agents, they require editing.</p>
+    <p>I need a surface, like a website or an app, that is uploaded to or springs out of a Claude Code or Codex session, or a ChatGPT or Claude chat, and renders the artifact I want. It should give me the power to send voice notes, walk through the artifact, and suggest edits.</p>
+    <p>One way to do that is an MCP app. My mental model of an MCP app is a simple, lightweight app: a user interface that Claude can render right in the chat.</p>
+    <p>This series is about building such an MCP app, and we're trying to break it down. This first video is just about a Hello World MCP app: a simple app that renders a shape, and when you touch the shape, it changes. That's about it.</p>
+  </article>
+
+  <section class="videos" aria-label="Videos">
+    <h2>Hello World</h2>
+    <figure>
+      <video controls playsinline preload="metadata" poster="media/intro-poster.jpg">
+        <source src="media/hello-world.mp4" type="video/mp4">
+      </video>
+      <figcaption><b>The intro, then the demo</b><span>2:18</span>The write-up above, in my voice, followed by the app running in claude.ai.</figcaption>
+    </figure>
+    <figure>
+      <video controls playsinline preload="metadata" poster="media/demo-poster.jpg">
+        <source src="media/demo.mp4" type="video/mp4">
+      </video>
+      <figcaption><b>The demo on its own</b><span>0:23</span>A fresh claude.ai chat. Claude calls the app's show-shape tool and the app renders in the chat. Each tap makes the app call next-shape on the server, which returns a new shape.</figcaption>
+    </figure>
+  </section>
+
+  <footer>The code for the app: <a href="https://github.com/VivekKarmarkar/mcp-app-1">github.com/VivekKarmarkar/mcp-app-1</a></footer>
+</main>
+</body>
+</html>
