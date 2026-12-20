@@ -1,0 +1,49 @@
+.main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-lg) var(--spacing-md);
+}
+
+.shape-btn {
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  border-radius: var(--border-radius-md);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.shape-btn:focus-visible {
+  outline: 2px solid var(--color-ring-primary);
+  outline-offset: 4px;
+}
+
+.shape-btn:disabled {
+  cursor: default;
+}
+
+.shape-btn.pending svg {
+  opacity: 0.5;
+}
+
+.shape-btn svg {
+  display: block;
+  transition: opacity 120ms ease;
+}
+
+.shape-btn svg.pop {
+  animation: pop 220ms ease-out;
+}
+
+@keyframes pop {
+  from { transform: scale(0.85); }
+  to { transform: scale(1); }
+}
+
+.caption {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: var(--font-text-md-size);
+}
